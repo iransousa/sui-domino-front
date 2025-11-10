@@ -1,0 +1,388 @@
+/**
+ * DominoGame Main Styles
+ */
+
+.domino-game {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.domino-game--loading {
+  align-items: center;
+  justify-content: center;
+}
+
+.domino-game__shuffle {
+  text-align: center;
+  color: #fff;
+}
+
+.domino-game__shuffle h2 {
+  font-size: 32px;
+  margin: 20px 0;
+  animation: pulse 1.5s infinite;
+}
+
+/* Header */
+.domino-game__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.domino-game__bet-info {
+  display: flex;
+  gap: 24px;
+  color: #fff;
+}
+
+.domino-game__bet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.domino-game__bet-item span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.domino-game__bet-item strong {
+  font-size: 18px;
+  color: #adff00;
+}
+
+.domino-game__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.domino-game__icon-button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.domino-game__icon-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.domino-game__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff1400;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 20px;
+}
+
+/* Main game area */
+.domino-game__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Opponents */
+.domino-game__opponents {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.domino-game__opponent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.domino-game__opponent-tiles {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Board container */
+.domino-game__board-container {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+}
+
+/* Buy tile modal */
+.domino-game__modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+.domino-game__modal-content {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(173, 255, 0, 0.5);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  color: #fff;
+  max-width: 400px;
+}
+
+.domino-game__modal-content h3 {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  color: #adff00;
+}
+
+.domino-game__modal-content p {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+}
+
+.domino-game__buy-tiles {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Passed alert */
+.domino-game__alert {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 20, 0, 0.9);
+  color: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 100;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.domino-game__alert span {
+  font-size: 32px;
+}
+
+.domino-game__alert p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Player section */
+.domino-game__player {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.domino-game__player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* Chat sidebar */
+.domino-game__chat-sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 400px;
+  background: rgba(0, 0, 0, 0.9);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 200;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .domino-game__chat-sidebar {
+    width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .domino-game__header {
+    padding: 15px 20px;
+  }
+
+  .domino-game__bet-info {
+    gap: 16px;
+  }
+
+  .domino-game__bet-item strong {
+    font-size: 16px;
+  }
+
+  .domino-game__icon-button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .domino-game__main {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .domino-game__chat-sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .domino-game__modal-content {
+    padding: 20px;
+    max-width: 90%;
+  }
+
+  .domino-game__alert {
+    max-width: 90%;
+    padding: 15px 20px;
+  }
+
+  .domino-game__alert span {
+    font-size: 24px;
+  }
+
+  .domino-game__alert p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .domino-game__header {
+    padding: 10px 15px;
+    flex-wrap: wrap;
+  }
+
+  .domino-game__bet-info {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .domino-game__bet-item strong {
+    font-size: 14px;
+  }
+
+  .domino-game__icon-button {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .domino-game__main {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .domino-game__opponents {
+    gap: 12px;
+  }
+
+  .domino-game__board-container {
+    min-height: 200px;
+  }
+
+  .domino-game__player-info {
+    padding: 0 10px;
+  }
+}
+
+/* Scrollbar styling */
+.domino-game__main::-webkit-scrollbar {
+  width: 8px;
+}
+
+.domino-game__main::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.domino-game__main::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.domino-game__main::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

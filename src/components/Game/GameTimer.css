@@ -1,0 +1,65 @@
+/**
+ * GameTimer Styles
+ */
+
+.game-timer {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-timer__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.game-timer__background {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 3;
+}
+
+.game-timer__progress {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100.53;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.game-timer__text {
+  position: absolute;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Warning animation when time is low */
+@keyframes timerWarning {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.game-timer__text[style*="color: rgb(255, 20, 0)"] {
+  animation: timerWarning 0.5s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-timer {
+    width: 50px;
+    height: 50px;
+  }
+
+  .game-timer__text {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,94 @@
+/**
+ * PlayerHand Styles
+ */
+
+.player-hand {
+  position: relative;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-hand__tiles {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.player-hand__tile {
+  flex-shrink: 0;
+}
+
+.player-hand__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* Scrollbar styling */
+.player-hand__tiles::-webkit-scrollbar {
+  height: 8px;
+}
+
+.player-hand__tiles::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.player-hand__tiles::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.player-hand__tiles::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .player-hand {
+    padding: 15px;
+    min-height: 150px;
+  }
+
+  .player-hand__tiles {
+    gap: 8px;
+  }
+
+  .player-hand__overlay {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .player-hand {
+    padding: 10px;
+    min-height: 120px;
+  }
+
+  .player-hand__tiles {
+    gap: 6px;
+    padding: 5px;
+  }
+
+  .player-hand__overlay {
+    font-size: 14px;
+  }
+}

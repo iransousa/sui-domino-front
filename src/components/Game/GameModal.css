@@ -1,0 +1,264 @@
+/**
+ * GameModal Styles (Win and Over)
+ */
+
+.game-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.game-modal {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.4s ease;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-modal--win {
+  border-color: #adff00;
+}
+
+.game-modal--lose {
+  border-color: #ff1400;
+}
+
+.game-modal__icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.game-modal__title {
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 0 16px 0;
+}
+
+.game-modal--win .game-modal__title {
+  color: #adff00;
+  text-shadow: 0 0 20px rgba(173, 255, 0, 0.5);
+}
+
+.game-modal--lose .game-modal__title {
+  color: #ff1400;
+  text-shadow: 0 0 20px rgba(255, 20, 0, 0.5);
+}
+
+.game-modal__message {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  margin: 0 0 30px 0;
+}
+
+.game-modal__prizes {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-modal__prize {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.game-modal__prize--total {
+  background: rgba(173, 255, 0, 0.1);
+  border: 1px solid rgba(173, 255, 0, 0.3);
+}
+
+.game-modal__prize-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.game-modal__prize-value {
+  color: #adff00;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.game-modal__prize-value--loss {
+  color: #ff1400;
+}
+
+.game-modal__transaction {
+  background: rgba(173, 255, 0, 0.1);
+  border: 1px solid rgba(173, 255, 0, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 30px;
+}
+
+.game-modal__transaction p {
+  color: #adff00;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+.game-modal__link {
+  color: #adff00;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.game-modal__link:hover {
+  color: #c4ff33;
+  transform: translateY(-2px);
+}
+
+.game-modal__encouragement {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+.game-modal__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game-modal__button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 180px;
+}
+
+.game-modal__button--primary {
+  background: #adff00;
+  color: #000;
+}
+
+.game-modal__button--primary:hover {
+  background: #c4ff33;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(173, 255, 0, 0.4);
+}
+
+.game-modal__button--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.game-modal__button--secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.game-modal__button:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-modal {
+    padding: 30px 20px;
+  }
+
+  .game-modal__icon {
+    font-size: 60px;
+  }
+
+  .game-modal__title {
+    font-size: 24px;
+  }
+
+  .game-modal__message {
+    font-size: 16px;
+  }
+
+  .game-modal__prize-value {
+    font-size: 20px;
+  }
+
+  .game-modal__button {
+    min-width: 140px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-modal {
+    padding: 20px 15px;
+  }
+
+  .game-modal__icon {
+    font-size: 50px;
+  }
+
+  .game-modal__title {
+    font-size: 20px;
+  }
+
+  .game-modal__actions {
+    flex-direction: column;
+  }
+
+  .game-modal__button {
+    min-width: 100%;
+  }
+}

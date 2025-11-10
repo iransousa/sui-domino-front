@@ -1,0 +1,144 @@
+/**
+ * GameControls Styles
+ */
+
+.game-controls {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game-controls__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.game-controls__button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.game-controls__button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.game-controls__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-controls__button--buy {
+  background: #00be33;
+  color: #fff;
+}
+
+.game-controls__button--buy:hover:not(:disabled) {
+  background: #00d639;
+}
+
+.game-controls__button--pass {
+  background: #ffbe00;
+  color: #000;
+}
+
+.game-controls__button--pass:hover:not(:disabled) {
+  background: #ffd133;
+}
+
+.game-controls__button--leave {
+  background: #ff1400;
+  color: #fff;
+}
+
+.game-controls__button--leave:hover:not(:disabled) {
+  background: #ff3620;
+}
+
+.game-controls__icon {
+  font-size: 18px;
+}
+
+.game-controls__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #adff00;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 12px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Pulse animation for available actions */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(173, 255, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(173, 255, 0, 0);
+  }
+}
+
+.game-controls__button:not(:disabled).game-controls__button--buy,
+.game-controls__button:not(:disabled).game-controls__button--pass {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-controls {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .game-controls__button {
+    padding: 10px 16px;
+    font-size: 12px;
+    min-width: 100px;
+  }
+
+  .game-controls__icon {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-controls {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .game-controls__button {
+    padding: 8px 12px;
+    font-size: 11px;
+    min-width: 80px;
+    gap: 6px;
+  }
+
+  .game-controls__icon {
+    font-size: 14px;
+  }
+
+  .game-controls__badge {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+}

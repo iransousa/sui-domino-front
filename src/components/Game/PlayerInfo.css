@@ -1,0 +1,129 @@
+/**
+ * PlayerInfo Styles
+ */
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.player-info--small {
+  gap: 8px;
+  padding: 6px;
+}
+
+.player-info--active {
+  background-color: rgba(173, 255, 0, 0.2);
+  box-shadow: 0 0 15px rgba(173, 255, 0, 0.4);
+}
+
+.player-info__avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: border-color 0.3s ease;
+}
+
+.player-info--small .player-info__avatar {
+  width: 40px;
+  height: 40px;
+  border-width: 2px;
+}
+
+.player-info--active .player-info__avatar {
+  border-color: #adff00;
+  box-shadow: 0 0 10px rgba(173, 255, 0, 0.5);
+}
+
+.player-info__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-info__initials {
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.player-info--small .player-info__initials {
+  font-size: 14px;
+}
+
+.player-info__details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+
+.player-info__name {
+  font-weight: 600;
+  font-size: 14px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-info--small .player-info__name {
+  font-size: 12px;
+  max-width: 100px;
+}
+
+.player-info__tiles {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.player-info--small .player-info__tiles {
+  font-size: 10px;
+}
+
+/* Pulse animation for active player */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(173, 255, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(173, 255, 0, 0.6);
+  }
+}
+
+.player-info--active {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .player-info__avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player-info--small .player-info__avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .player-info__name {
+    font-size: 12px;
+    max-width: 80px;
+  }
+
+  .player-info__tiles {
+    font-size: 10px;
+  }
+}

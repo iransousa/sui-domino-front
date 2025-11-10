@@ -1,0 +1,301 @@
+/**
+ * DominoTile Styles
+ * Based on the Angular pedra.component.scss
+ */
+
+/* Base tile styles */
+.domino-tile {
+  background-color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Normal size (default) */
+.domino-tile--normal {
+  width: 70px;
+  height: 145px;
+}
+
+/* Small size */
+.domino-tile--small {
+  width: 48px;
+  height: 90px;
+}
+
+/* Horizontal orientation (rotated) */
+.domino-tile--horizontal {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.domino-tile--normal.domino-tile--horizontal {
+  margin: 0 44px;
+}
+
+.domino-tile--small.domino-tile--horizontal {
+  margin: 0 24px;
+}
+
+/* Selected state */
+.domino-tile--selected {
+  border: 6px solid #adff00;
+  border-radius: 12px;
+  margin: 0 10px;
+  box-shadow: 0 0 20px rgba(173, 255, 0, 0.5);
+}
+
+/* Disabled/unavailable state */
+.domino-tile--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.domino-tile--disabled:hover {
+  transform: none;
+}
+
+/* Hover effect (only for available tiles) */
+.domino-tile:not(.domino-tile--disabled):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Tile divider */
+.domino-tile__divider {
+  width: 90%;
+  height: 4px;
+  background-color: #5e5e5e;
+  border-radius: 2px;
+}
+
+.domino-tile--small .domino-tile__divider {
+  height: 3px;
+}
+
+/* Tile halves */
+.domino-tile__half {
+  width: 90%;
+  height: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Dot patterns */
+.case0 {
+  width: 100%;
+  height: 100%;
+}
+
+.case1 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.case2 {
+  width: 80%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case2 .container-top {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.case2 .container-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.case3 {
+  width: 80%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case3 .container-top {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.case3 .container-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.case3 .container-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.case4 {
+  width: 80%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case4 .container-top,
+.case4 .container-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.case5 {
+  width: 80%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case5 .container-top,
+.case5 .container-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.case5 .container-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.case6 {
+  width: 80%;
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case6 .container-top,
+.case6 .container-bottom,
+.case6 .container-center {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Dots (circles) */
+.circle {
+  border-radius: 50%;
+}
+
+.domino-tile--normal .circle {
+  width: 13px;
+  height: 13px;
+}
+
+.domino-tile--small .circle {
+  width: 8px;
+  height: 8px;
+}
+
+/* Animation for playing tile */
+@keyframes tilePlayed {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.domino-tile--played {
+  animation: tilePlayed 0.3s ease;
+}
+
+/* Face-down tile (back of tile) */
+.domino-tile--facedown {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+}
+
+.domino-tile--facedown .domino-tile__half,
+.domino-tile--facedown .domino-tile__divider {
+  display: none;
+}
+
+.domino-tile--facedown::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .domino-tile--normal {
+    width: 60px;
+    height: 120px;
+  }
+
+  .domino-tile--small {
+    width: 40px;
+    height: 75px;
+  }
+
+  .domino-tile--normal .circle {
+    width: 11px;
+    height: 11px;
+  }
+
+  .domino-tile--small .circle {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .domino-tile--normal {
+    width: 50px;
+    height: 100px;
+  }
+
+  .domino-tile--small {
+    width: 35px;
+    height: 65px;
+  }
+
+  .domino-tile--normal .circle {
+    width: 9px;
+    height: 9px;
+  }
+
+  .domino-tile--small .circle {
+    width: 6px;
+    height: 6px;
+  }
+}
